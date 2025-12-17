@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejemplo CSS Grid - Caja a caja</title>
+  <style>
+    /* Reset simple */
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin: 24px; background: #f5f7fb; color: #222; }
+
+    /* Contenedor general para centrar la página y dar margen */
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 18px;
+      border: 2px solid #e0e7ff; /* borde exterior */
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 6px 18px rgba(10, 20, 50, 0.06);
+    }
+
+    h1 { margin-top: 0; color: #1e293b; }
+    p.lead { margin-top: 4px; color: #475569; }
+
+    /* Grid: aquí está la magia */
+    .grid-layout {
+      display: grid; /* activa Grid Layout */
+      grid-template-columns: 220px 1fr 200px; /* 3 columnas: fijo - flexible - fijo */
+      grid-template-rows: auto 1fr auto; /* filas: header - contenido - footer */
+      gap: 16px; /* espacio entre celdas */
+      margin-top: 18px;
+    }
+
+    /* Areas de la malla (óptimo para asignar posiciones por nombre) */
+    .grid-layout {
+      grid-template-areas:
+        "header header header"
+        "sidebar main aside"
+        "footer footer footer";
+      min-height: 420px;
+    }
+
+    /* Estilos base para cada caja */
+    .box {
+      padding: 14px;
+      border: 2px solid #e6eef8;
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(245,249,255,0.9));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Asignar cada área a una clase */
+    .header { grid-area: header; }
+    .sidebar { grid-area: sidebar; }
+    .main { grid-area: main; }
+    .aside { grid-area: aside; }
+    .footer { grid-area: footer; }
+
+    /* Títulos dentro de cada caja */
+    .box h3 { margin: 0; font-size: 1.05rem; }
+    .box p { margin: 0; font-size: 0.95rem; color: #334155; }
+
+    /* Colores distintivos para facilitar el aprendizaje */
+    .header { border-color: #c7a2ff; background: linear-gradient(180deg,#f9f5ff,#fff); }
+    .sidebar { border-color: #a7f3d0; background: linear-gradient(180deg,#f0fff7,#fff); }
+    .main { border-color: #bfdbfe; background: linear-gradient(180deg,#f8fbff,#fff); }
+    .aside { border-color: #fed7aa; background: linear-gradient(180deg,#fff7f0,#fff); }
+    .footer { border-color: #fecdd3; background: linear-gradient(180deg,#fff5f6,#fff); }
+
+    /* Ejemplo de cajas internas (tarjetas) */
+    .card { padding: 10px; border-radius: 6px; border: 1px dashed rgba(0,0,0,0.06); background: rgba(255,255,255,0.6); }
+
+    /* Responsive: cuando la pantalla sea pequeña, apilar columnas */
+    @media (max-width: 760px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "main"
+          "sidebar"
+          "aside"
+          "footer";
+      }
+    }
+
+    /* Pequeños detalles para mostrar margenes y bordes de cajas */
+    .guide {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-top: 10px;
+    }
+
+      /* Estilo para mostrar los FR dentro de cada caja */
+    .fr-info { font-size: 0.8rem; padding: 6px 8px; border-radius: 6px; background: rgba(0,0,0,0.05); margin-bottom: 8px; }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Aprendiendo <em>display: grid</em> — Caja a caja</h1>
+    <p class="lead">Ejemplo sencillo con márgenes, bordes y colores. Cada caja tiene un título que describe su función.</p>
+
+    <div class="grid-layout">
+      <section class="box header">
+        <div class="fr-info"><strong>Fila:</strong> auto | <strong>Columnas:</strong> 220px · 1fr · 200px</div>
+        <h3>Header — grid-area: header</h3>
+        <p>Área superior que suele contener logo, título o navegación principal.</p>
+      </section>
+
+      <aside class="box sidebar">
+        <div class="fr-info"><strong>Columna:</strong> 220px</div>
+        <h3>Sidebar — grid-area: sidebar</h3>
+        <p>Menú, enlaces o información secundaria.</p>
+        <div class="card">Elemento de ejemplo</div>
+        <div class="card">Otro elemento</div>
+      </aside>
+
+      <main class="box main">
+        <div class="fr-info"><strong>Columna:</strong> 1fr</div>
+        <h3>Main — grid-area: main | column: 2 (1fr)</h3>
+        <p>La parte central y flexible del diseño. Aquí el ancho usa <code>1fr</code> en la columna para ocupar el espacio restante.</p>
+        <div class="card">Contenido: texto, imágenes o tablas.</div>
+      </main>
+
+      <aside class="box aside">
+        <div class="fr-info"><strong>Columna:</strong> 200px</div>
+        <h3>Aside — grid-area: aside</h3>
+        <p>Espacio para anuncios, widgets o acciones rápidas.</p>
+      </aside>
+
+      <footer class="box footer">
+        <div class="fr-info"><strong>Fila:</strong> auto | <strong>Columnas:</strong> 220px · 1fr · 200px</div>
+        <h3>Footer — grid-area: footer</h3>
+        <p>Información de contacto, copyright o enlaces secundarios.</p>
+      </footer>
+    </div>
+
+    <div class="guide">
+      <strong>Notas rápidas:</strong>
+      <ul>
+        <li><code>display: grid</code> activa la cuadrícula en el contenedor.</li>
+        <li><code>grid-template-columns</code> define las columnas; puedes usar unidades fijas (px), %-s o <code>fr</code> para fracciones.</li>
+        <li><code>grid-template-areas</code> ayuda a colocar las piezas por nombre en vez de coordenadas.</li>
+        <li><code>gap</code> controla el espacio entre filas y columnas (separador).</li>
+        <li>Para móviles, cambia la malla con <code>@media</code> para apilar las áreas.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
